@@ -6064,26 +6064,24 @@ clientLinkButton.addEventListener(
                 await response.json();
 
             if (!result.link) {
-                throw new Error(
-                    "Ссылка не получена"
-                );
-            }
+    throw new Error(
+        "Ссылка не получена"
+    );
+}
 
-            // Для копии на Netlify заменяем домен Cloudflare
-            // на домен текущего сайта, сохраняя токен startapp.
-            var generatedClientUrl = new URL(result.link);
+// Заменяем домен Cloudflare на домен текущего сайта
+var generatedClientUrl = new URL(result.link);
 
-            result.link =
-                window.location.origin +
-                generatedClientUrl.pathname +
-                generatedClientUrl.search +
-                generatedClientUrl.hash;
+result.link =
+    window.location.origin +
+    generatedClientUrl.pathname +
+    generatedClientUrl.search +
+    generatedClientUrl.hash;
 
-            try {
-                await navigator.clipboard.writeText(
-                    result.link
-                );
-
+try {
+    await navigator.clipboard.writeText(
+        result.link
+    );
                 alert(
                     "Ссылка создана и скопирована"
                 );
