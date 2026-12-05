@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
@@ -20,18 +21,29 @@
 
         <main id="app-content">
 
-            <section id="schedule-screen" class="screen active">
+            <!-- РАСПИСАНИЕ -->
+
+            <section
+                id="schedule-screen"
+                class="screen active"
+            >
 
                 <h1>Расписание</h1>
 
                 <div class="week-navigation">
-                    <button id="prev-week">←</button>
+
+                    <button id="prev-week">
+                        ←
+                    </button>
 
                     <span id="week-title">
                         14–20 сентября
                     </span>
 
-                    <button id="next-week">→</button>
+                    <button id="next-week">
+                        →
+                    </button>
+
                 </div>
 
                 <div id="calendar"></div>
@@ -39,44 +51,70 @@
             </section>
 
 
-            <section id="clients-screen" class="screen">
+            <!-- КЛИЕНТЫ -->
+
+            <section
+                id="clients-screen"
+                class="screen"
+            >
 
                 <h1>Клиенты</h1>
 
                 <div id="clients-list">
+
                     <p class="empty-state">
                         Клиентов пока нет
                     </p>
+
                 </div>
 
-                <button id="add-client" class="primary-button">
+                <button
+                    id="add-client"
+                    class="primary-button"
+                >
                     Добавить клиента
                 </button>
 
             </section>
+            <!-- ПРОГРАММЫ -->
 
+            <section
+                id="programs-screen"
+                class="screen"
+            >
+
+                <h1>Программы</h1>
+
+                <div id="programs-list">
+
+                    <p class="empty-state">
+                        Загрузка клиентов...
+                    </p>
+
+                </div>
+
+            </section>
         </main>
 
 
+        <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+
         <nav class="bottom-navigation">
+    <button class="nav-button active" data-screen="schedule-screen">
+        <span>Расписание</span>
+    </button>
 
-            <button
-                class="nav-button active"
-                data-screen="schedule-screen"
-            >
-                <span>Расписание</span>
-            </button>
+    <button class="nav-button" data-screen="clients-screen">
+        <span>Клиенты</span>
+    </button>
 
-            <button
-                class="nav-button"
-                data-screen="clients-screen"
-            >
-                <span>Клиенты</span>
-            </button>
-
-        </nav>
+    <button class="nav-button" data-screen="programs-screen">
+        <span>Программы</span>
+    </button>
+</nav>
 
     </div>
+
 
     <script src="app.js"></script>
 
